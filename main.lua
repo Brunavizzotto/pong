@@ -22,8 +22,8 @@ function love.load()
     ball_x = (screen_width / 2) - (ball_width / 2)          --posição da bola no eixo x  (ela vai ficar centralizada)
     ball_y = (screen_height / 2) - (ball_height / 2)
    
-    ball_speed_x = 10
-    ball_speed_y = 500                                      --posição da bola no eixo y
+    ball_speed_x = -40
+    ball_speed_y = 100                                      --posição da bola no eixo y
 
     love.window.setTitle('PONG')                            -- vai ser o titulo da janela
     love.window.setMode(screen_width, screen_height)        --função que cria janela do jogo com os parametro da largura e tamanho que eu defini no começo da função
@@ -56,13 +56,31 @@ function love.update(dt)                                    -- dt é delta time,
         ball_speed_y = -ball_speed_y                              --aqui é so mudar pro valor negativo em y pra que a bola volte
     end
 
+    --COLISAO NA PADDLE 1--
+    if ball_x <= paddle_1_width and 
+    (ball_y + ball_height) >= paddle_1_y and 
+    ball_y < (paddle_1_y + paddle_1_height) 
+    then
+        ball_speed_x = -ball_speed_x                        --aqui é so mudar pro valor negativo em x pra que a bola volta, substitui o math.abs.
+    end
+
+    if (ball_x + ball_width/2) < 0 then                                               --checa se a bola ta saindo pelo lado esquerdo da tela
+        ball_y = (screen_height / 2) - (ball_height / 2)                              --se a bola sair pelo lado esquerdo ou direito da tela, ela volta pro centro
+        ball_x = (screen_width / 2) - (ball_width / 2)                                --se a bola sair pelo lado esquerdo ou direito da tela, ela volta pro centro    
+        ball_speed_x = -200
+        ball_speed_y = 200
+    end
+    
+    
+
+
 end
 
 function love.draw()
 
     --RAQUETES--
     love.graphics.rectangle('fill', paddle_1_x, paddle_1_y, paddle_1_width, paddle_1_height)        --aqui é a função que desenha a raquete 1, o 'fill' é para preencher o retângulo, depois vem a posição x, y, largura e altura da raquete 1
-    love.graphics.rectangle('fill', paddle_2_x, paddle_2_y, paddle_2_width, paddle_2_height)        --    
+    love.graphics.rectangle('fill', paddle_2_x, paddle_2_y, paddle_2_width, paddle_2_height)        
     
     --BOLA--
     love.graphics.rectangle('fill', ball_x, ball_y, ball_width, ball_height)
